@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Quiz Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>Study Quiz Assistant</h1>
+      <p class="subtitle">
+        Upload your study material and get a concise summary plus a multiple-choice
+        quiz to test yourself &mdash; generated locally by an LLM, no vector database
+        or external retrieval needed.
+      </p>
+      <span class="badge" id="provider-badge">LLM provider: {{ provider }}</span>
+    </header>
+
+    <main>
+      <section class="card" id="form-card">
+        <form id="quiz-form">
+          <div class="field-group">
+            <label class="option-label">
+              <input type="radio" name="source" value="default" checked />
+              Use the default document &mdash; <strong>{{ default_doc_topic }}</strong>
+              <span class="hint">({{ default_doc_name }})</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="source" value="upload" />
+              Upload my own document
+              <span class="hint">(PDF, DOCX, TXT, or MD)</span>
+            </label>
+          </div>
+
+          <div class="field-group" id="upload-group" hidden>
+            <input type="file" id="file-input" name="file" accept=".pdf,.docx,.txt,.md" />
+          </div>
+
+          <div class="field-group">
+            <label for="num-questions">Number of questions</label>
+            <input
+              type="number"
+              id="num-questions"
+              name="num_questions"
+              min="{{ min_questions }}"
+              max="{{ max_questions }}"
+              value="{{ default_num_questions }}"
+            />
+            <span class="hint">({{ min_questions }}&ndash;{{ max_questions }})</span>
+          </div>
+
+          <button type="submit" id="submit-btn">Generate Summary &amp; Quiz</button>
+        </form>
+        <div id="status" class="status" hidden></div>
+      </section>
+
+      <section class="card" id="summary-card" hidden>
+        <h2>Summary</h2>
+        <ul id="summary-list"></ul>
+      </section>
+
+      <section class="card" id="quiz-card" hidden>
+        <div class="quiz-header">
+          <h2>Quiz</h2>
+          <button type="button" id="check-btn">Check Answers</button>
+        </div>
+        <div id="quiz-list"></div>
+        <div id="score" class="score" hidden></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
